@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Dual-sensor readout</title>
+<meta name="theme-color" content="#1f2d47">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sensor Data">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  background:#f5f5f5;color:#222;
+  max-width:480px;margin:0 auto;
+  -webkit-user-select:none;user-select:none;
+}
+.header{
+  background:#fff;text-align:center;padding:14px;
+  font-size:20px;font-weight:700;
+  border-bottom:1px solid #e0e0e0;
+  position:sticky;top:0;z-index:10;
+}
+.app-version{display:block;margin-top:2px;font-size:10px;font-weight:500;color:#888}
+.cam-wrap{
+  position:relative;width:100%;
+  aspect-ratio:1;background:#000;overflow:hidden;
+}
+.cam-wrap video,.cam-wrap img{
+  width:100%;height:100%;object-fit:cover;display:block;
+}
+.cam-wrap canvas{display:none}
+#capturedImg{display:none}
+#capturedImg.display-enhanced{filter:brightness(1.08) contrast(1.12) saturate(1.25)}
+#dbgCvs{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;display:none}
+.shutter-area{
+  display:flex;justify-content:center;align-items:center;
+  padding:16px;background:#111;gap:20px;
+}
+.shutter{
+  width:70px;height:70px;border-radius:50%;
+  border:4px solid #fff;background:transparent;
+  cursor:pointer;position:relative;
+}
+.shutter::after{
+  content:'';position:absolute;
+  top:4px;left:4px;right:4px;bottom:4px;
+  border-radius:50%;background:#fff;
+  transition:transform .1s;
+}
+.shutter:active::after{transform:scale(0.85)}
+.retake{
+  padding:12px 24px;border:none;border-radius:8px;
+  background:#444;color:#fff;font-size:15px;cursor:pointer;
+}
+.display-enhance{
+  padding:10px 12px;border:1px solid #777;border-radius:8px;
+  background:#222;color:#ddd;font-size:12px;cursor:pointer;
+}
+.display-enhance.active{background:#5d3e8c;border-color:#b99bdd;color:#fff}
+.panel{
+  background:#fff;margin:8px 14px;border-radius:12px;
+  padding:14px;box-shadow:0 1px 3px rgba(0,0,0,.1);
+}
+.panel h3{font-size:13px;color:#888;margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px}
+.state-row{display:flex;align-items:center;gap:10px}
+.dot{width:14px;height:14px;border-radius:50%;flex-shrink:0}
+.state-name{font-size:20px;font-weight:700}
+.conf{font-size:13px;color:#888;margin-left:24px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #f0f0f0}
+.row:last-child{border-bottom:none}
+.lbl{font-size:15px;color:#555}
+.val{font-size:17px;font-weight:600}
+.status-row{display:flex;align-items:center;gap:8px;padding:8px 0}
+.status-dot{width:10px;height:10px;border-radius:50%}
+.status-txt{font-size:14px;font-weight:500}
+.hidden{display:none!important}
+.loading{text-align:center;padding:80px 20px;color:#888}
+.spin{
+  display:inline-block;width:40px;height:40px;
+  border:4px solid #e0e0e0;border-top-color:#2196F3;
+  border-radius:50%;animation:sp .7s linear infinite;
+}
+@keyframes sp{to{transform:rotate(360deg)}}
+.proc-overlay{
+  position:absolute;top:0;left:0;width:100%;height:100%;
+  background:rgba(0,0,0,0.5);display:flex;
+  align-items:center;justify-content:center;
+  color:#fff;font-size:16px;flex-direction:column;gap:12px;
+}
+.dbg{font-size:11px;color:#999;padding:4px 14px;word-break:break-all}
+.cal-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 14px;background:#fff;border-bottom:1px solid #e0e0e0;
+}
+.cal-status{font-size:13px;color:#888}
+.cal-status.active{color:#2e7d32;font-weight:600}
+.cal-btn{
+  padding:8px 16px;border:none;border-radius:8px;
+  font-size:13px;font-weight:600;cursor:pointer;
+}
+.cal-btn.calibrate{background:#2196F3;color:#fff}
+.cal-btn.clear{background:#eee;color:#666;font-size:12px}
+.roi-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:8px 14px;background:#fff;border-bottom:1px solid #e0e0e0;
+}
+.roi-bar label{font-size:13px;color:#888}
+.roi-bar .roi-btn{
+  padding:6px 14px;border:none;border-radius:8px;
+  font-size:13px;font-weight:600;cursor:pointer;
+  background:#FF9800;color:#fff;
+}
+.roi-bar .roi-btn.active{background:#e65100}
+.roi-bar .roi-btn.set{background:#4CAF50}
+#roiGuide{
+  position:absolute;top:0;left:0;width:100%;height:100%;
+  display:none;z-index:5;cursor:crosshair;
+}
+#roiOverlay{
+  position:absolute;top:0;left:0;width:100%;height:100%;
+  pointer-events:none;z-index:4;display:none;
+}
+.roi-slider{display:none;padding:6px 14px;background:#fff;border-bottom:1px solid #e0e0e0}
+.roi-slider input{width:100%}
+.roi-slider span{font-size:12px;color:#888}
+.file-test{padding:10px 14px;border:1px solid #555;border-radius:9px;background:#222;color:#fff;font-size:13px;cursor:pointer}
+</style>
+</head>
+<body>
+
+
+
+  <div class="header">Sensor Data<span class="app-version">Dual H<sub>2</sub>/humidity sensor readout</span></div>
+
+<div id="loadingScreen" class="loading">
+  <div class="spin"></div>
+  <p style="margin-top:16px">Loading OpenCV.js...</p>
+  <p style="margin-top:8px;font-size:13px;color:#aaa">First load may take 10-20 seconds</p>
+</div>
+
+<div id="app" class="hidden">
+  <div class="cal-bar" id="calBar" style="display:none">
+    <span class="cal-status" id="calStatus">Not calibrated</span>
+    <span>
+      <button class="cal-btn clear hidden" id="calClearBtn" onclick="clearCal()">Reset</button>
+      <button class="cal-btn calibrate" id="calBtn" onclick="startCal()">Re-calibrate</button>
+    </span>
+  </div>
+  <div class="roi-bar" style="display:none">
+    <label id="roiStatus">ROI: Auto</label>
+    <span>
+      <button class="roi-btn clear hidden" id="roiClearBtn" onclick="clearROI()">Reset</button>
+      <button class="roi-btn" id="roiBtn" onclick="startROI()">Set ROI</button>
+    </span>
+  </div>
+  <div class="roi-slider hidden" id="roiSliderWrap">
+    <span>Radius: <span id="roiRadLabel">30%</span></span>
+    <input type="range" id="roiSlider" min="10" max="45" value="30" oninput="updateROIRadius(this.value)">
+  </div>
+  <div class="cam-wrap" id="camWrap">
+    <video id="vid" autoplay playsinline muted></video>
+    <img id="capturedImg">
+    <canvas id="cvs"></canvas>
+    <canvas id="dbgCvs"></canvas>
+    <canvas id="roiOverlay"></canvas>
+    <div id="roiGuide"></div>
+    <div id="procOverlay" class="proc-overlay hidden">
+      <div class="spin"></div>
+      <span id="procText">Analyzing photo...</span>
+    </div>
+    <div id="calOverlay" style="position:absolute;bottom:0;left:0;width:100%;padding:10px;background:rgba(0,0,0,0.6);text-align:center;z-index:5">
+      <div style="color:#fff;font-size:14px">Load this recording's initial image · H2 0% · Align flame above droplet</div>
+    </div>
+  </div>
+
+  <div class="shutter-area">
+    <button class="retake hidden" id="retakeBtn" onclick="retake()">Retake</button>
+    <button class="display-enhance hidden" id="enhanceBtn" onclick="toggleDisplayEnhancement()">Color view: original</button>
+    <button id="calShutterBtn" onclick="doCalCapture()" style="padding:14px 32px;border:none;border-radius:12px;background:#2196F3;color:#fff;font-size:16px;font-weight:700;cursor:pointer;opacity:0.3;pointer-events:none">Calibrate</button>
+    <button class="shutter hidden" id="shutterBtn" onclick="capture()"></button>
+    <button class="file-test" id="fileTestBtn" onclick="openTestImage()">Load saved frame</button>
+    <input id="testImageInput" type="file" accept="image/*" style="display:none" onchange="loadTestImage(this)">
+    <div id="stabilizeMsg" style="color:#fff;font-size:13px;position:absolute;bottom:4px;width:100%;text-align:center;pointer-events:none">Camera stabilizing...</div>
+  </div>
+
+  <div id="resArea" class="hidden">
+    <div class="panel">
+      <h3>Current Reading</h3>
+      <div class="state-row">
+        <div class="dot" id="sDot" style="background:#999"></div>
+        <div class="state-name" id="sName">-</div>
+      </div>
+      <div class="conf" id="sConf"></div>
+    </div>
+    <div class="panel">
+      <h3>Concentration Estimate</h3>
+      <div class="row">
+        <span class="lbl">H&#8322; concentration</span>
+        <span class="val" id="h2Val">-</span>
+      </div>
+      <div class="row">
+        <span class="lbl">RH concentration</span>
+        <span class="val" id="rhVal">-</span>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="status-row">
+        <div class="status-dot" id="stDot" style="background:#999"></div>
+        <span class="status-txt" id="stTxt">-</span>
+      </div>
+    </div>
+    <button id="copyBtn" onclick="copyResult()" style="width:100%;padding:10px;margin-top:4px;border:none;border-radius:8px;background:#333;color:#fff;font-size:14px;cursor:pointer">Copy Result</button>
+  </div>
+  <div class="dbg" id="dbg"></div>
+</div>
+
+<script src="locate-sensor.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

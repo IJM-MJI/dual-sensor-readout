@@ -1,0 +1,10 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Outputs of the scripts
+retrained/
+
+# The 600 cohort photographs are not part of the repository
+cohort/photos/

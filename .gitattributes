@@ -1,0 +1,17 @@
+# Files whose exact bytes are checked by SHA-256 must never have their line endings converted
+# (core.autocrlf or eol normalisation). "-text" keeps them byte-for-byte as committed; diffs still work.
+# Some are LF and some are CRLF today; either is fine as long as git does not change them.
+
+# Feature-extraction sources pinned by the frozen models (source_sha256 in dual_sensor/models/**.json).
+# If you add a file to SOURCE_FILES (h2_reader.py) or to dual_sensor/provenance.py, add it here too.
+dual_sensor/h2_reader.py           -text
+dual_sensor/reference_regions.py   -text
+dual_sensor/segment.py             -text
+dual_sensor/geometry.py            -text
+dual_sensor/color.py              -text
+dual_sensor/rh_reader.py           -text
+dual_sensor/app/state_step.py      -text
+
+# Frozen models (the RH model's hash is reported as model_sha256) and the pinned OpenCV.js build (serve_app.py).
+dual_sensor/models/**              -text
+web/opencv.js                      -text

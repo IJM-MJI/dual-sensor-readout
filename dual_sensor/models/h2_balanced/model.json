@@ -1,0 +1,388 @@
+{
+  "schema": "h2-balanced-two-photo",
+  "version": "balanced-20261006",
+  "keys": [
+    [
+      "80_H2_only_1",
+      0
+    ],
+    [
+      "80_H2_only_1",
+      1
+    ],
+    [
+      "80_H2_only_1",
+      2
+    ],
+    [
+      "80_H2_only_1",
+      3
+    ],
+    [
+      "80_H2_only_1",
+      4
+    ],
+    [
+      "90_H2_only_1",
+      0
+    ],
+    [
+      "90_H2_only_1",
+      1
+    ],
+    [
+      "90_H2_only_1",
+      2
+    ],
+    [
+      "90_H2_only_1",
+      3
+    ],
+    [
+      "90_H2_only_1",
+      4
+    ],
+    [
+      "90_H2_only_1-2",
+      0
+    ],
+    [
+      "90_H2_only_1-2",
+      1
+    ],
+    [
+      "90_H2_only_1-2",
+      2
+    ],
+    [
+      "90_H2_only_1-2",
+      3
+    ],
+    [
+      "90_H2_only_1-2",
+      4
+    ],
+    [
+      "H2_only",
+      0
+    ],
+    [
+      "H2_only",
+      1
+    ],
+    [
+      "H2_only",
+      2
+    ],
+    [
+      "H2_only",
+      3
+    ],
+    [
+      "H2_only",
+      4
+    ]
+  ],
+  "prototypes": [
+    0.0,
+    0.0033626212589235593,
+    0.007123812334710718,
+    0.010007152170352935,
+    0.013423014793421879,
+    0.0,
+    0.0034370773966131375,
+    0.006603639415245948,
+    0.010031841963458459,
+    0.013367414492634185,
+    0.0,
+    0.003455319446103793,
+    0.00680701896642225,
+    0.0100602735035767,
+    0.013123578192996643,
+    0.0,
+    0.0030684807209862357,
+    0.005053168454475954,
+    0.010040698015306049,
+    0.01345609481798965
+  ],
+  "scale": 0.00473761052845176,
+  "source_sha256": {
+    "dual_sensor/h2_reader.py": "909ac6950efdc34b3f71fd3b2e3a2f88f7b62de34647bd43f8ec448f46c3a207",
+    "dual_sensor/reference_regions.py": "6c5e78c7d0cf9e98552bf2583e077c13ff2973c006217acea60dae6b44e4b984",
+    "dual_sensor/segment.py": "78260408a542c725043332ca57e61c91c0c3b4a8c0d924a53f719615a6cf7fd2"
+  },
+  "roi_layouts": {
+    "H2_only": {
+      "flame": [
+        0.446,
+        0.295,
+        0.558,
+        0.515
+      ],
+      "drop": [
+        0.429,
+        0.515,
+        0.565,
+        0.73
+      ]
+    },
+    "90_H2_only_1": {
+      "flame": [
+        0.431,
+        0.29,
+        0.54,
+        0.51
+      ],
+      "drop": [
+        0.413,
+        0.515,
+        0.548,
+        0.725
+      ]
+    },
+    "90_H2_only_1-2": {
+      "flame": [
+        0.44,
+        0.3,
+        0.55,
+        0.55
+      ],
+      "drop": [
+        0.43,
+        0.54,
+        0.55,
+        0.74
+      ]
+    },
+    "80_H2_only_1": {
+      "flame": [
+        0.412,
+        0.23,
+        0.54,
+        0.495
+      ],
+      "drop": [
+        0.405,
+        0.505,
+        0.545,
+        0.705
+      ]
+    }
+  },
+  "training_photos": [
+    {
+      "group": "H2_only",
+      "stage": 0,
+      "source_recording": "H2_only.mp4",
+      "initial": "demo\\h2_balanced\\H2_only_initial.png",
+      "reaction": "demo\\h2_balanced\\H2_only_stage0.png",
+      "roi_key": "H2_only",
+      "initial_sha256": "4b6cdc7869dd75e160a6bd5a04b8c71c1d8ddce6a3e4b0bf7e04710cf62e9bd1",
+      "reaction_sha256": "4b6cdc7869dd75e160a6bd5a04b8c71c1d8ddce6a3e4b0bf7e04710cf62e9bd1"
+    },
+    {
+      "group": "H2_only",
+      "stage": 1,
+      "source_recording": "H2_only.mp4",
+      "initial": "demo\\h2_balanced\\H2_only_initial.png",
+      "reaction": "demo\\h2_balanced\\H2_only_stage1.png",
+      "roi_key": "H2_only",
+      "initial_sha256": "4b6cdc7869dd75e160a6bd5a04b8c71c1d8ddce6a3e4b0bf7e04710cf62e9bd1",
+      "reaction_sha256": "3c14a342a8f6054c62314250c258cbaf20b5eda86e255330507e591ee9b972f6"
+    },
+    {
+      "group": "H2_only",
+      "stage": 2,
+      "source_recording": "H2_only.mp4",
+      "initial": "demo\\h2_balanced\\H2_only_initial.png",
+      "reaction": "demo\\h2_balanced\\H2_only_stage2.png",
+      "roi_key": "H2_only",
+      "initial_sha256": "4b6cdc7869dd75e160a6bd5a04b8c71c1d8ddce6a3e4b0bf7e04710cf62e9bd1",
+      "reaction_sha256": "e24d11f38e03fd8ab9de1a8c2339f2261bd78dc825fc8278a24d3fd8f0064662"
+    },
+    {
+      "group": "H2_only",
+      "stage": 3,
+      "source_recording": "H2_only.mp4",
+      "initial": "demo\\h2_balanced\\H2_only_initial.png",
+      "reaction": "demo\\h2_balanced\\H2_only_stage3.png",
+      "roi_key": "H2_only",
+      "initial_sha256": "4b6cdc7869dd75e160a6bd5a04b8c71c1d8ddce6a3e4b0bf7e04710cf62e9bd1",
+      "reaction_sha256": "74ecb37be9072703cf83ea7f7183aef693b713a5d25e37190ed1e51cf9410b21"
+    },
+    {
+      "group": "H2_only",
+      "stage": 4,
+      "source_recording": "H2_only.mp4",
+      "initial": "demo\\h2_balanced\\H2_only_initial.png",
+      "reaction": "demo\\h2_balanced\\H2_only_stage4.png",
+      "roi_key": "H2_only",
+      "initial_sha256": "4b6cdc7869dd75e160a6bd5a04b8c71c1d8ddce6a3e4b0bf7e04710cf62e9bd1",
+      "reaction_sha256": "312628b0711ebe75fb160829c1c69dec19a2aca9e7a58883e40547fd08be092e"
+    },
+    {
+      "group": "90_H2_only_1",
+      "stage": 0,
+      "source_recording": "90_H2_only_1.mp4",
+      "initial": "demo\\h2_balanced\\90_H2_only_1_initial.png",
+      "reaction": "demo\\h2_balanced\\90_H2_only_1_stage0.png",
+      "roi_key": "90_H2_only_1",
+      "initial_sha256": "bfc936ae6daf28959a030774e517dcc09b9675e6b862ce7a821dde63fc021503",
+      "reaction_sha256": "bfc936ae6daf28959a030774e517dcc09b9675e6b862ce7a821dde63fc021503"
+    },
+    {
+      "group": "90_H2_only_1",
+      "stage": 1,
+      "source_recording": "90_H2_only_1.mp4",
+      "initial": "demo\\h2_balanced\\90_H2_only_1_initial.png",
+      "reaction": "demo\\h2_balanced\\90_H2_only_1_stage1.png",
+      "roi_key": "90_H2_only_1",
+      "initial_sha256": "bfc936ae6daf28959a030774e517dcc09b9675e6b862ce7a821dde63fc021503",
+      "reaction_sha256": "668bae6208908c27b1f88f8d37b770f1c7a85b4c153a0d416f87fe292e077bc6"
+    },
+    {
+      "group": "90_H2_only_1",
+      "stage": 2,
+      "source_recording": "90_H2_only_1.mp4",
+      "initial": "demo\\h2_balanced\\90_H2_only_1_initial.png",
+      "reaction": "demo\\h2_balanced\\90_H2_only_1_stage2.png",
+      "roi_key": "90_H2_only_1",
+      "initial_sha256": "bfc936ae6daf28959a030774e517dcc09b9675e6b862ce7a821dde63fc021503",
+      "reaction_sha256": "2829cb51d56f6a64cf538d90c76d869004e0f5db6d27e5cd8746e280df7536a8"
+    },
+    {
+      "group": "90_H2_only_1",
+      "stage": 3,
+      "source_recording": "90_H2_only_1.mp4",
+      "initial": "demo\\h2_balanced\\90_H2_only_1_initial.png",
+      "reaction": "demo\\h2_balanced\\90_H2_only_1_stage3.png",
+      "roi_key": "90_H2_only_1",
+      "initial_sha256": "bfc936ae6daf28959a030774e517dcc09b9675e6b862ce7a821dde63fc021503",
+      "reaction_sha256": "680903771b9c8d237b0af19e93a8262cd5209ab8e3f4c458c2f94ef906ccee7b"
+    },
+    {
+      "group": "90_H2_only_1",
+      "stage": 4,
+      "source_recording": "90_H2_only_1.mp4",
+      "initial": "demo\\h2_balanced\\90_H2_only_1_initial.png",
+      "reaction": "demo\\h2_balanced\\90_H2_only_1_stage4.png",
+      "roi_key": "90_H2_only_1",
+      "initial_sha256": "bfc936ae6daf28959a030774e517dcc09b9675e6b862ce7a821dde63fc021503",
+      "reaction_sha256": "7f7766d85b8eb195048ab5d0fa719d4a8e3c2424f2f636edd98eddbf45cd4fb5"
+    },
+    {
+      "group": "90_H2_only_1-2",
+      "stage": 0,
+      "source_recording": "90_H2_only_1-2.mp4",
+      "initial": "demo\\h2_balanced\\90_H2_only_1-2_initial.png",
+      "reaction": "demo\\h2_balanced\\90_H2_only_1-2_stage0.png",
+      "roi_key": "90_H2_only_1-2",
+      "initial_sha256": "3b6d0bbd9e4e9c46e7e65aef9f01e533844eb779d0cdd6b27a985009c9f1712a",
+      "reaction_sha256": "3b6d0bbd9e4e9c46e7e65aef9f01e533844eb779d0cdd6b27a985009c9f1712a"
+    },
+    {
+      "group": "90_H2_only_1-2",
+      "stage": 1,
+      "source_recording": "90_H2_only_1-2.mp4",
+      "initial": "demo\\h2_balanced\\90_H2_only_1-2_initial.png",
+      "reaction": "demo\\h2_balanced\\90_H2_only_1-2_stage1.png",
+      "roi_key": "90_H2_only_1-2",
+      "initial_sha256": "3b6d0bbd9e4e9c46e7e65aef9f01e533844eb779d0cdd6b27a985009c9f1712a",
+      "reaction_sha256": "0a94d2c2d33cd91e602fa22e1bbd2edeea5a45c261ecd17bbaeb5a1a86c994cb"
+    },
+    {
+      "group": "90_H2_only_1-2",
+      "stage": 2,
+      "source_recording": "90_H2_only_1-2.mp4",
+      "initial": "demo\\h2_balanced\\90_H2_only_1-2_initial.png",
+      "reaction": "demo\\h2_balanced\\90_H2_only_1-2_stage2.png",
+      "roi_key": "90_H2_only_1-2",
+      "initial_sha256": "3b6d0bbd9e4e9c46e7e65aef9f01e533844eb779d0cdd6b27a985009c9f1712a",
+      "reaction_sha256": "3c54e5e301a15188754f2140ea8dc44833bf40620713a92e1d02b864b7dbf92d"
+    },
+    {
+      "group": "90_H2_only_1-2",
+      "stage": 3,
+      "source_recording": "90_H2_only_1-2.mp4",
+      "initial": "demo\\h2_balanced\\90_H2_only_1-2_initial.png",
+      "reaction": "demo\\h2_balanced\\90_H2_only_1-2_stage3.png",
+      "roi_key": "90_H2_only_1-2",
+      "initial_sha256": "3b6d0bbd9e4e9c46e7e65aef9f01e533844eb779d0cdd6b27a985009c9f1712a",
+      "reaction_sha256": "3071b13a993771eef25ffc5e41fe34dbf5a8f2dca788699b7e56d4b5b24af264"
+    },
+    {
+      "group": "90_H2_only_1-2",
+      "stage": 4,
+      "source_recording": "90_H2_only_1-2.mp4",
+      "initial": "demo\\h2_balanced\\90_H2_only_1-2_initial.png",
+      "reaction": "demo\\h2_balanced\\90_H2_only_1-2_stage4.png",
+      "roi_key": "90_H2_only_1-2",
+      "initial_sha256": "3b6d0bbd9e4e9c46e7e65aef9f01e533844eb779d0cdd6b27a985009c9f1712a",
+      "reaction_sha256": "cb974e36de43bc223899bc5d5af3ab957c2e22f7fba25091c798588c412028c1"
+    },
+    {
+      "group": "80_H2_only_1",
+      "stage": 0,
+      "source_recording": "80_H2_only_1.mp4",
+      "initial": "demo\\h2_balanced\\80_H2_only_1_initial.png",
+      "reaction": "demo\\h2_balanced\\80_H2_only_1_stage0.png",
+      "roi_key": "80_H2_only_1",
+      "initial_sha256": "6336038c9ae6a0274c87ce51396eca22c6c66a21acf4c4736a8613deb5cb09b9",
+      "reaction_sha256": "6336038c9ae6a0274c87ce51396eca22c6c66a21acf4c4736a8613deb5cb09b9"
+    },
+    {
+      "group": "80_H2_only_1",
+      "stage": 1,
+      "source_recording": "80_H2_only_1.mp4",
+      "initial": "demo\\h2_balanced\\80_H2_only_1_initial.png",
+      "reaction": "demo\\h2_balanced\\80_H2_only_1_stage1.png",
+      "roi_key": "80_H2_only_1",
+      "initial_sha256": "6336038c9ae6a0274c87ce51396eca22c6c66a21acf4c4736a8613deb5cb09b9",
+      "reaction_sha256": "f4c766fcd5b8c4b86dd4cace147ce228575bf7fe0b788248531edf3132be6463"
+    },
+    {
+      "group": "80_H2_only_1",
+      "stage": 2,
+      "source_recording": "80_H2_only_1.mp4",
+      "initial": "demo\\h2_balanced\\80_H2_only_1_initial.png",
+      "reaction": "demo\\h2_balanced\\80_H2_only_1_stage2.png",
+      "roi_key": "80_H2_only_1",
+      "initial_sha256": "6336038c9ae6a0274c87ce51396eca22c6c66a21acf4c4736a8613deb5cb09b9",
+      "reaction_sha256": "bbec4821fb285e98fddb19859b28e3b9d65ea5e0427a1b92967a3e76bcf1dbee"
+    },
+    {
+      "group": "80_H2_only_1",
+      "stage": 3,
+      "source_recording": "80_H2_only_1.mp4",
+      "initial": "demo\\h2_balanced\\80_H2_only_1_initial.png",
+      "reaction": "demo\\h2_balanced\\80_H2_only_1_stage3.png",
+      "roi_key": "80_H2_only_1",
+      "initial_sha256": "6336038c9ae6a0274c87ce51396eca22c6c66a21acf4c4736a8613deb5cb09b9",
+      "reaction_sha256": "1ad4e8fdc6539fa403877abc78ce7202cf10907a2a3c9162ccd81a3e3238b59d"
+    },
+    {
+      "group": "80_H2_only_1",
+      "stage": 4,
+      "source_recording": "80_H2_only_1.mp4",
+      "initial": "demo\\h2_balanced\\80_H2_only_1_initial.png",
+      "reaction": "demo\\h2_balanced\\80_H2_only_1_stage4.png",
+      "roi_key": "80_H2_only_1",
+      "initial_sha256": "6336038c9ae6a0274c87ce51396eca22c6c66a21acf4c4736a8613deb5cb09b9",
+      "reaction_sha256": "adf9cc366d556a3dcb9d072dde21d268287f4c3054489a132da5348e85c7ffbd"
+    }
+  ],
+  "training_recordings": [
+    "H2_only.mp4",
+    "90_H2_only_1.mp4",
+    "90_H2_only_1-2.mp4",
+    "80_H2_only_1.mp4"
+  ],
+  "independent_validation": false,
+  "calibration": "Existing20 optical candidate labels retained. Remeasured using initial-photo masks for genuine two-photo runtime. Not new CSV-labelled training.",
+  "preprocessing": "Existing uint8 LAB background median balanced method; fixed ink mask from initial photo; registration required; no float correction or temporal smoothing.",
+  "runtime": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "opencv": "5.0.0"
+  }
+}

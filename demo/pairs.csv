@@ -1,0 +1,4 @@
+pair,initial,reaction,state_hint,automatic_state,h2_stage,rh_band
+rh_only,rh_only_initial.png,rh_only_reaction.png,H2O_only,H2O_only,0,~60
+h2_only,h2_only_initial.png,h2_only_reaction.png,H2_only,H2_only,4,<45
+simultaneous,simultaneous_initial.png,simultaneous_reaction.png,H2_only,simultaneous,4,~80
