@@ -47,16 +47,10 @@ def main():
         a = model.read(profile, baseline, verified_rh_only=True)
         ok = a["status"] == "experimental_rh_only" and math.isfinite(a["rh_percent_estimate"])
         rh_model.append((logged, a["rh_percent_estimate"] if ok else None))
-    rh_app = [
-        (float(r["logged_rh"]), number(r["app_rh_percent"]))
-        for r in rows(ROOT / "data/rh_only_holdout/app_answers.csv")
-        if 45 <= float(r["logged_rh"]) <= 90
-    ]
 
     got = {
         "H2, simultaneous experiment": errors(h2_cohort),
         "RH, RH-only recording, RH model": errors(rh_model),
-        "RH, RH-only recording, complete app": errors(rh_app),
     }
     unit = {"H2": "percentage points of the H2 flow setting", "RH": "%RH"}
     for name, (n, total, mae, rmse, bias) in got.items():
