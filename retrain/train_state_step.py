@@ -21,7 +21,7 @@ def frames():
     _, te, _, trace = sim.load(sim.DATA / "one_photo_reference")
     ok = ~te.anomaly_excluded
     cols = ["state", "RH", "H2"] + F
-    s = pd.concat([trace[(trace.reason == "ok") & (trace.t <= 30)].assign(state="initial"),
+    s = pd.concat([trace[(trace.reason == "ok") & (sim.video_time(trace) <= 30)].assign(state="initial"),
                    te[(te.RH == 40) & (te.H2 == 0)].assign(state="initial"),
                    te[(te.RH == 40) & (te.H2 > 0) & ok].assign(state="H2_only"),
                    te[(te.RH >= 50) & (te.H2 > 0) & ok].assign(state="simultaneous")])[cols].assign(source="sim")

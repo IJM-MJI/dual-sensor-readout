@@ -15,6 +15,7 @@ RHS, H2S = [40, 50, 60, 70, 80], [0, 1, 2, 3, 4]
 CELLS = [(r, h) for r in RHS for h in H2S]
 DROP_F, FLAME_F = ["drop_da", "drop_dL"], ["flame_dL", "flame_da", "flame_db"]
 WEND = {0: 88, 1: 148, 2: 208, 3: 268, 4: 328}
+SEGMENT = 331
 FLAME_H2_CHIPS = {
     40: ["80_1"],
     50: ["90_3", "80_1"],
@@ -30,8 +31,12 @@ H2_FLAME_B_WEIGHT = {40: 0.25, 50: 0.25}
 ZERO_WINDOW = (62, 76)
 
 
+def video_time(df):
+    return df.t - SEGMENT * (df.RH - 40) // 10
+
+
 def late(df):
-    return df[df.t >= df.H2.map(WEND) - 14]
+    return df[video_time(df) >= df.H2.map(WEND) - 14]
 
 
 def load(tables=DATA):
@@ -41,7 +46,7 @@ def load(tables=DATA):
     ref = json.loads((tables / "test_chip_reference.json").read_text(encoding="utf-8"))
     chroma = {s: float(np.hypot(ref[s]["drop_a"], ref[s]["drop_b"])) for s in te.series.unique()}
     trace = pd.read_csv(tables / "test_chips_rh40_1s.csv")
-    zero = trace[(trace.reason == "ok") & trace.t.between(*ZERO_WINDOW)].assign(H2=0)
+    zero = trace[(trace.reason == "ok") & video_time(trace).between(*ZERO_WINDOW)].assign(H2=0)
     assert zero.groupby("series").size().eq(15).all()
     te = pd.concat([te[~((te.RH == 40) & (te.H2 == 0))], zero[te.columns]], ignore_index=True)
     te["residual_H2_0"] = (te.H2 == 0) & (te.RH >= 50)
