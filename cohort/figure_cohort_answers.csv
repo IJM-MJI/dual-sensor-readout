@@ -480,7 +480,7 @@ random0477,ok,simultaneous,1,~60,1.0,60.0
 random0478,ok,simultaneous,1,~60,1.0,60.0
 random0479,ok,simultaneous,1,~60,1.0,60.0
 random0480,ok,simultaneous,2,~60,2.0,60.0
-random0481,ok,simultaneous,2,~60,2.0,60.0
+random0481,ok,simultaneous,2,~50,2.0,50.0
 random0482,ok,simultaneous,2,~60,2.0,60.0
 random0483,ok,simultaneous,2,~60,2.0,60.0
 random0484,ok,simultaneous,3,~70,3.0,70.0

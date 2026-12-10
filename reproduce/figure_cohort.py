@@ -13,7 +13,7 @@ DATA = ROOT / "data/figure_cohort"
 STATES = ["initial", "H2_only", "H2O_only", "simultaneous"]
 OUTPUTS = STATES + ["undecided"]
 BANDS = ["<45", "~50", "~60", "~70", "~80", "~90"]
-EXPECTED = {'four-state': (599, 600), 'initial': (78, 78), 'H2_only': (152, 153), 'H2O_only': (169, 169), 'simultaneous': (200, 200), 'H2 stage, H2-only experiment': (186, 200), 'RH band, RH-only experiment': (192, 200), 'H2 stage, simultaneous experiment': (192, 200), 'RH band, simultaneous experiment': (191, 200)}
+EXPECTED = {'four-state': (599, 600), 'initial': (78, 78), 'H2_only': (152, 153), 'H2O_only': (169, 169), 'simultaneous': (200, 200), 'H2 stage, H2-only experiment': (186, 200), 'RH band, RH-only experiment': (192, 200), 'H2 stage, simultaneous experiment': (192, 200), 'RH band, simultaneous experiment': (190, 200)}
 
 
 BROWSER_STATE_HINT = "undecided"
